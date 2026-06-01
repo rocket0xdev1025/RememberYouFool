@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RememberYouFool • $FOOL</title>
+  <link rel="icon" type="image/png" href="assets/poe-character.png">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Oswald:wght@700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+
+    body {
+      background: #0a0806;
+      color: #d4c9a8;
+      font-family: 'Unbounded', system-ui, sans-serif;
+    }
+
+    .poe-bg {
+      background-image: 
+        url('assets/poe-bg-texture.jpg'),
+        radial-gradient(circle at 30% 20%, rgba(58,47,31,0.12) 0%, transparent 60%),
+        radial-gradient(circle at 70% 80%, rgba(40,30,20,0.15) 0%, transparent 55%);
+      background-size: cover, 1400px 1400px, 1200px 1200px;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .poe-vignette {
+      box-shadow: inset 0 0 120px rgba(0,0,0,0.85);
+    }
+
+    .poe-frame {
+      background: #12100c;
+      border: 3px solid #3a2f1f;
+      box-shadow: 
+        0 0 0 1px #5c4a2e inset,
+        0 0 0 6px #0a0806,
+        0 10px 30px -5px rgba(0,0,0,0.7);
+      position: relative;
+    }
+
+    .poe-frame::before {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border: 1px solid #3a2f1f;
+      pointer-events: none;
+    }
+
+    .poe-gold-corner {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border: 2px solid #b89c5e;
+      z-index: 1;
+    }
+    .poe-gold-corner.tl { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+    .poe-gold-corner.tr { top: -2px; right: -2px; border-left: none; border-bottom: none; }
+    .poe-gold-corner.bl { bottom: -2px; left: -2px; border-right: none; border-top: none; }
+    .poe-gold-corner.br { bottom: -2px; right: -2px; border-left: none; border-top: none; }
+
+    .poe-title {
+      font-family: 'Cinzel', Georgia, serif;
+      letter-spacing: -2px;
+      color: #b89c5e;
+      text-shadow: 0 4px 8px rgba(0,0,0,0.8);
+      font-weight: 900;
+      line-height: 0.85;
+    }
+
+    .poe-label {
+      font-size: 9px;
+      letter-spacing: 3.5px;
+      color: #6b5f45;
+      font-weight: 600;
+    }
+
+    .poe-btn {
+      background: #1a1712;
+      border: 2px solid #3a2f1f;
+      box-shadow: 
+        0 0 0 1px #5c4a2e inset,
+        0 1px 0 rgba(255,255,255,0.03) inset,
+        0 2px 4px rgba(0,0,0,0.4);
+      transition: all 0.12s ease;
+      letter-spacing: 0.5px;
+      position: relative;
+    }
+    .poe-btn:hover {
+      background: #25211a;
+      border-color: #b89c5e;
+      color: #d4b87a;
+      transform: translateY(-1px);
+      box-shadow: 
+        0 0 0 1px #5c4a2e inset,
+        0 1px 0 rgba(255,255,255,0.05) inset,
+        0 4px 8px rgba(0,0,0,0.5);
+    }
+
+    .gold-btn {
+      background: linear-gradient(#c5a05e, #a07f4a);
+      color: #0a0806;
+      border: 2px solid #8f7749;
+      box-shadow: 
+        0 0 0 1px #5c4a2e inset,
+        0 0 0 3px #3a2f1f,
+        0 4px 15px -2px rgba(184, 156, 94, 0.4);
+      font-weight: 700;
+      letter-spacing: 1px;
+      position: relative;
+      overflow: hidden;
+    }
+    .gold-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.35),
+        transparent
+      );
+      transition: left 0.6s;
+    }
+    .gold-btn:hover {
+      background: linear-gradient(#d4b87a, #b89c5e);
+      border-color: #c5a05e;
+      box-shadow: 
+        0 0 0 1px #5c4a2e inset,
+        0 0 0 3px #3a2f1f,
+        0 6px 20px -2px rgba(184, 156, 94, 0.5);
+    }
+    .gold-btn:hover::before {
+      left: 250%;
+    }
+
+    .meme-card {
+      transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.2s ease;
+    }
+    .meme-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.4);
+    }
+
+    .ember {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: #22d3ee;
+      border-radius: 50%;
+      box-shadow: 0 0 6px #22d3ee, 0 0 12px #22d3ee;
+      pointer-events: none;
+      animation: ember-float 2.8s ease-in-out infinite;
+    }
+
+    @keyframes ember-float {
+      0% { transform: translateY(0) scale(1); opacity: 0.9; }
+      100% { transform: translateY(-80px) scale(0.2); opacity: 0; }
+    }
+
+    .flavor-text {
+      font-style: italic;
+      color: #8a7a55;
+      line-height: 1.5;
+    }
+
+    .poe-panel {
+      background: #12100c;
+      border: 3px solid #3a2f1f;
+      box-shadow: 
+        0 0 0 1px #5c4a2e inset,
+        0 0 0 5px #0a0806;
+      position: relative;
+    }
+  </style>
+</head>
+<body class="poe-bg poe-vignette overflow-x-hidden">
+
+  <!-- Full body warrior monk cutout on the right (clean non-background character) -->
+  <img src="assets/poe-fullbody-warrior.png" 
+       alt="RememberYouFool - Full Body Warrior Monk" 
+       class="fixed right-[-8%] top-1/2 -translate-y-1/2 h-[95%] w-auto object-contain pointer-events-none z-0 hidden xl:block mix-blend-luminosity scale-x-[-1]">
+
+  <!-- Main Flexible Content Area -->
+  <div class="max-w-[1800px] mx-auto px-10 pt-8 pb-12">
+
+    <!-- TOP SECTION: Portrait + Info (Side by side - more flexible) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 xl:grid-cols-12 gap-8 mb-10">
+      
+      <!-- Portrait Column -->
+      <div class="lg:col-span-3 xl:col-span-3 flex justify-center lg:justify-start mt-4 md:mt-8">
+        <div class="relative mt-20">
+          <div class="poe-panel p-3 rounded">
+            <div class="poe-gold-corner tl"></div>
+            <div class="poe-gold-corner tr"></div>
+            <div class="poe-gold-corner bl"></div>
+            <div class="poe-gold-corner br"></div>
+
+            <img src="assets/poe-character.png" alt="RememberYouFool Monk" 
+                 class="w-[240px] h-[240px] md:w-[280px] md:h-[280px] object-cover rounded shadow-2xl">
+          </div>
+          <!-- Embers -->
+          <div id="ember-container" class="absolute inset-0 pointer-events-none rounded overflow-hidden"></div>
+        </div>
+      </div>
+
+      <!-- Info Column (Name + CA + Buttons + Prophecy) -->
+      <div class="lg:col-span-9 xl:col-span-9 flex flex-col justify-center space-y-6">
+        
+        <!-- Name -->
+        <div>
+          <div class="poe-title text-6xl md:text-7xl leading-none tracking-[-3px]">RememberYouFool</div>
+          <div class="text-[#8f7749] text-4xl md:text-5xl -mt-2 tracking-[2px]" style="font-family: 'Oswald', Impact, sans-serif; font-weight: 700;">$FOOL</div>
+        </div>
+
+        <!-- CA -->
+        <div onclick="copyCA()" class="poe-panel rounded p-5 cursor-pointer max-w-2xl">
+          <div class="poe-gold-corner tl"></div>
+          <div class="poe-gold-corner tr"></div>
+          <div class="poe-gold-corner bl"></div>
+          <div class="poe-gold-corner br"></div>
+
+          <div class="poe-label mb-1">CONTRACT • ETHEREUM</div>
+          <div class="font-mono text-base md:text-lg tracking-wider break-all text-[#e8dcc8]">
+            0x81A9dEB463A62f2E9eBAFC473BD005A7DBB5E941
+          </div>
+          <div class="text-[10px] mt-1 text-[#6b5f45] tracking-widest">CLICK OR PRESS C TO COPY</div>
+        </div>
+
+        <!-- Prophecy (moved here for better flow) -->
+        <div class="poe-panel rounded p-6 max-w-2xl">
+          <div class="poe-gold-corner tl"></div>
+          <div class="poe-gold-corner tr"></div>
+          <div class="poe-gold-corner bl"></div>
+          <div class="poe-gold-corner br"></div>
+
+          <div class="poe-label mb-2">THE PROPHECY</div>
+          <div class="flavor-text text-[15px] leading-relaxed">
+            In the black heart of the Atlas, one exile refused to die quietly. 
+            <span class="text-[#b89c5e]">RememberYouFool</span> — the monk who laughed at death. 
+            Elon carved the name into the stone. Now it walks the chain.
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TOKENOMICS - Wider and more flexible -->
+    <div class="mb-10">
+      <div class="poe-label tracking-[3px] mb-3 ml-1">TOKENOMICS</div>
+      <div class="poe-panel rounded-2xl p-7">
+        <div class="poe-gold-corner tl"></div>
+        <div class="poe-gold-corner tr"></div>
+        <div class="poe-gold-corner bl"></div>
+        <div class="poe-gold-corner br"></div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-y-6 text-center">
+          <div>
+            <div class="text-4xl font-semibold text-[#b89c5e]">1B</div>
+            <div class="text-xs tracking-[2px] text-[#6b5f45] mt-1">TOTAL SUPPLY</div>
+          </div>
+          <div>
+            <div class="text-4xl font-semibold text-emerald-400">0% / 0%</div>
+            <div class="text-xs tracking-[2px] text-[#6b5f45] mt-1">BUY / SELL TAX</div>
+          </div>
+          <div>
+            <div class="text-4xl font-semibold text-[#b89c5e]">FAIR</div>
+            <div class="text-xs tracking-[2px] text-[#6b5f45] mt-1">NO PRESALE • NO TEAM</div>
+          </div>
+          <div>
+            <div class="text-4xl font-semibold text-[#b89c5e]">UNISWAP</div>
+            <div class="text-xs tracking-[2px] text-[#6b5f45] mt-1">ETHEREUM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIDEO + HOW TO BUY side by side on larger screens -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 mb-10">
+      
+      <!-- Video (bigger weight) -->
+      <div class="xl:col-span-8">
+        <div class="poe-label tracking-[3px] mb-2 ml-1">ECHO OF THE FOOL</div>
+        <div class="poe-panel rounded-2xl p-4">
+          <div class="poe-gold-corner tl"></div>
+          <div class="poe-gold-corner tr"></div>
+          <div class="poe-gold-corner bl"></div>
+          <div class="poe-gold-corner br"></div>
+
+          <div class="text-[10px] text-[#6b5f45] mb-2 text-center tracking-widest">
+            Download from <a href="https://x.com/i/status/2061186547643273468" target="_blank" class="underline hover:text-[#b89c5e]">X</a> → save as assets/video.mp4
+          </div>
+          <video controls class="w-full rounded border border-[#3a2f1f] bg-black" style="max-height: 460px;">
+            <source src="assets/video.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+
+      <!-- How to Buy -->
+      <div class="xl:col-span-4">
+        <div class="poe-label tracking-[3px] mb-2 ml-1">THE PATH</div>
+        <div class="poe-panel rounded-2xl p-6 h-full">
+          <div class="poe-gold-corner tl"></div>
+          <div class="poe-gold-corner tr"></div>
+          <div class="poe-gold-corner bl"></div>
+          <div class="poe-gold-corner br"></div>
+
+          <div class="space-y-6 text-[15px] md:text-base">
+            <div class="flex gap-3 items-start">
+              <span class="text-[#b89c5e] font-bold text-xl md:text-2xl w-8">01</span>
+              <span class="pt-1">Gather the blood price of the new age.<br>Acquire ETH within your exile’s vessel — MetaMask or Rabby.</span>
+            </div>
+            <div class="flex gap-3 items-start">
+              <span class="text-[#b89c5e] font-bold text-xl md:text-2xl w-8">02</span>
+              <span class="pt-1">Cross into the Grand Exchange.<br>Enter Uniswap and speak the forgotten contract into the void.</span>
+            </div>
+            <div class="flex gap-3 items-start">
+              <span class="text-[#b89c5e] font-bold text-xl md:text-2xl w-8">03</span>
+              <span class="pt-1">Offer your tithe without sin.<br>Swap your ETH for $FOOL — the old taxes have been cast into the Abyss.</span>
+            </div>
+            <div class="flex gap-3 items-start">
+              <span class="text-[#b89c5e] font-bold text-xl md:text-2xl w-8">04</span>
+              <span class="pt-1">Carry the name across the Atlas.<br>Remember... or do not. The Fool remembers every death in your stead.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Roadmap - More flexible grid -->
+    <div class="mb-10">
+      <div class="poe-label tracking-[3px] mb-3 ml-1">THE ATLAS</div>
+      <div class="poe-panel rounded-2xl p-7">
+        <div class="poe-gold-corner tl"></div>
+        <div class="poe-gold-corner tr"></div>
+        <div class="poe-gold-corner bl"></div>
+        <div class="poe-gold-corner br"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
+          <div>
+            <div class="text-[#b89c5e] font-semibold mb-1">ACT I — AWAKENING</div>
+            <div class="text-[#8a7a55]">Fair launch. Liquidity live. The name is spoken.</div>
+          </div>
+          <div>
+            <div class="text-[#b89c5e] font-semibold mb-1">ACT II — LABYRINTH</div>
+            <div class="text-[#8a7a55]">Trending. Raids. First exiles enter.</div>
+          </div>
+          <div>
+            <div class="text-[#b89c5e] font-semibold mb-1">ACT III — MAVEN</div>
+            <div class="text-[#8a7a55]">CEX listings. The name grows louder.</div>
+          </div>
+          <div>
+            <div class="text-[#b89c5e] font-semibold mb-1">ACT IV — UBER ELDER</div>
+            <div class="text-[#8a7a55]">Full domination. Everyone remembers.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Banner moved to bottom -->
+    <div class="mt-6">
+      <div class="poe-panel rounded-2xl p-2">
+        <div class="poe-gold-corner tl"></div>
+        <div class="poe-gold-corner tr"></div>
+        <div class="poe-gold-corner bl"></div>
+        <div class="poe-gold-corner br"></div>
+
+        <img src="assets/poe-banner.png" alt="RememberYouFool - Path of Exile 2 Banner" 
+             class="w-full h-auto rounded">
+      </div>
+    </div>
+
+    <!-- Action Buttons moved to bottom -->
+    <div class="mt-8 flex justify-center">
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a href="https://app.uniswap.org/#/swap?outputCurrency=0x81A9dEB463A62f2E9eBAFC473BD005A7DBB5E941" 
+           target="_blank"
+           class="gold-btn inline-flex items-center justify-center px-8 py-3.5 rounded text-lg tracking-wider">BUY NOW</a>
+        
+        <a href="https://dexscreener.com/ethereum/0x81a9deb463a62f2e9ebafc473bd005a7dbb5e941" target="_blank"
+           class="poe-btn inline-flex items-center justify-center px-6 py-3.5 rounded text-base tracking-wider">DEXSCREENER</a>
+        
+        <a href="https://gmgn.ai/eth/token/lu5EtQcb_0x81A9dEB463A62f2E9eBAFC473BD005A7DBB5E941" target="_blank"
+           class="poe-btn inline-flex items-center justify-center px-6 py-3.5 rounded text-base tracking-wider">GMGN</a>
+      </div>
+    </div>
+
+
+
+  </div>
+
+  <!-- Bottom -->
+  <div class="border-t border-[#3a2f1f] py-5 text-center text-xs tracking-[2.5px] text-[#5a513f]">
+    <a href="https://x.com/RememberYouFool" target="_blank" class="mx-5 hover:text-[#b89c5e] transition">X</a>
+    <a href="https://t.me/RememberYouFool" target="_blank" class="mx-5 hover:text-[#b89c5e] transition">TELEGRAM</a>
+  </div>
+
+  <script>
+    function createEmbers() {
+      const container = document.getElementById('ember-container');
+      if (!container) return;
+
+      for (let i = 0; i < 11; i++) {
+        const ember = document.createElement('div');
+        ember.className = 'ember';
+        ember.style.left = Math.random() * 100 + '%';
+        ember.style.top = (55 + Math.random() * 40) + '%';
+        ember.style.animationDelay = (Math.random() * -3) + 's';
+        ember.style.opacity = 0.35 + Math.random() * 0.6;
+        const size = 1.8 + Math.random() * 2.8;
+        ember.style.width = size + 'px';
+        ember.style.height = size + 'px';
+        container.appendChild(ember);
+      }
+    }
+
+    function copyCA() {
+      const ca = '0x81A9dEB463A62f2E9eBAFC473BD005A7DBB5E941';
+      navigator.clipboard.writeText(ca).then(() => {
+        const toast = document.createElement('div');
+        toast.style.cssText = 'position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#12100c;border:1px solid #b89c5e;padding:7px 24px;border-radius:3px;font-size:11px;letter-spacing:2px;color:#b89c5e;box-shadow:0 4px 15px rgba(0,0,0,0.5);';
+        toast.textContent = 'ITEM ACQUIRED';
+        document.body.appendChild(toast);
+        setTimeout(() => {
+          toast.style.transition = 'all 0.3s ease';
+          toast.style.opacity = '0';
+          setTimeout(() => toast.remove(), 180);
+        }, 1400);
+      });
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key.toLowerCase() === 'c') copyCA();
+    });
+
+    window.onload = () => {
+      createEmbers();
+    }
+  </script>
+</body>
+</html>

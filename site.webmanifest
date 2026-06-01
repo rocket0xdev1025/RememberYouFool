@@ -1,0 +1,16 @@
+{
+  "name": "Remember You Fool — $FOOL",
+  "short_name": "$FOOL",
+  "description": "Elon Musk's Path of Exile 2 IGN. The ultimate dark meme on Ethereum.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#22d3ee",
+  "icons": [
+    {
+      "src": "assets/profile.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
